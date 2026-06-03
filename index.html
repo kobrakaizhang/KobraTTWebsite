@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kobra TT | Table Tennis Performance Studio</title>
+    <meta
+      name="description"
+      content="Kobra TT is a high-energy table tennis studio for coaching, leagues, events, and community play."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="topbar">
+      <a class="brand" href="#home">Kobra TT</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#events">Events</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#match-center">Match Center</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-small" href="#contact">Book</a>
+    </header>
+
+    <main id="home">
+      <section class="hero section">
+        <p class="kicker reveal">Precision. Speed. Nerve.</p>
+        <h1 class="reveal">
+          Build your
+          <span>killer spin</span>
+          at Kobra TT.
+        </h1>
+        <p class="lead reveal">
+          Elite coaching, sparring labs, and electric community nights for players of every level.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn" href="#programs">Explore Programs</a>
+          <a class="btn" href="#match-center">Join</a>
+          <a class="ghost" href="#events">See Next Event</a>
+        </div>
+      </section>
+
+      <section id="about" class="section split">
+        <div class="card reveal">
+          <h2>What is Kobra TT?</h2>
+          <p>
+            Kobra TT is a performance-first table tennis studio where technique meets intensity. We coach beginners,
+            competitors, and everyone in between with smart drills, match play, and data-informed progress.
+          </p>
+        </div>
+        <div class="stats reveal">
+          <div><strong>250+</strong><span>Active Players</span></div>
+          <div><strong>20</strong><span>Weekly Sessions</span></div>
+          <div><strong>4.9/5</strong><span>Member Rating</span></div>
+        </div>
+      </section>
+
+      <section id="programs" class="section">
+        <h2 class="section-title reveal">Programs</h2>
+        <div class="grid">
+          <article class="tile reveal">
+            <h3>Match Analysis</h3>
+            <p>Detailed breakdown of your match decisions, patterns, and scoring moments with actionable improvements.</p>
+          </article>
+          <article class="tile reveal">
+            <h3>1:1 Private Sessions</h3>
+            <p>Personal coaching focused on your technique, game plan, serve/receive quality, and pressure situations.</p>
+          </article>
+          <article class="tile reveal">
+            <h3>Community</h3>
+            <p>Open play, member meetups, and supportive training culture that helps players stay consistent and grow.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="events" class="section stripe">
+        <h2 class="section-title reveal">Event Calendar</h2>
+        <p class="events-intro reveal">Scrollable schedule. Dates include day names so players can scan quickly.</p>
+        <div class="events-scroll reveal" id="events-scroll" aria-label="Kobra TT upcoming events"></div>
+      </section>
+
+      <section id="leaderboard" class="section leaderboard-section">
+        <h2 class="section-title reveal">Kobra Leaderboard</h2>
+        <p class="leaderboard-intro reveal">Powered by <strong>Kobrating</strong>. <a href="#kobrating-rules">See exact rules</a>.</p>
+        <button class="btn btn-small reveal" id="reset-leaderboard-btn" type="button">Reset leaderboard data (Testing Purpose)</button>
+        <div class="leaderboard-wrap reveal">
+          <table class="leaderboard-table" aria-label="Kobra TT leaderboard">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Skill Index</th>
+                <th>Community Index</th>
+                <th>Wins</th>
+                <th>Losses</th>
+                <th>Kobrating</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="kobrating-rules" class="section">
+        <h2 class="section-title reveal">Kobrating Rules</h2>
+        <article class="card reveal">
+          <p>Kobrating is Kobra TT's official rating system.</p>
+          <p>Reference inputs are USATT ratings, SpinEx ratings, and chess-style Elo logic.</p>
+          <p>Kobrating attributes:</p>
+          <ul>
+            <li>Skill Index</li>
+            <li>Community Index</li>
+          </ul>
+          <p>Local in-person match updates require player verification before and after match submission.</p>
+        </article>
+      </section>
+
+      <section id="match-center" class="section">
+        <h2 class="section-title reveal">Local Match Center</h2>
+
+        <div class="forms-grid">
+          <article class="card reveal">
+            <h3>Create User</h3>
+            <form id="create-user-form" class="stack-form">
+              <div class="name-row">
+                <label>First Name <input id="user-first-name" required /></label>
+                <label>Last Name <input id="user-last-name" required /></label>
+              </div>
+              <label>Email <input id="user-email" type="email" required /></label>
+              <label>Password <input id="user-password" type="password" minlength="6" required /></label>
+              <label>USATT ID (Optional) <input id="user-usatt-id" /></label>
+              <label>Birthday (YYYY-MM-DD) <input id="user-birthday" type="date" required /></label>
+              <label>Country
+                <select id="user-country" required>
+                  <option value="">Select country</option>
+                </select>
+              </label>
+              <label id="region-select-wrap">State / Province
+                <select id="user-region-select" required></select>
+              </label>
+              <button class="btn" type="submit">Add User</button>
+            </form>
+          </article>
+
+          <article class="card reveal">
+            <h3>Record In-Person Match</h3>
+            <form id="match-form" class="stack-form">
+              <label>Player A <select id="match-player-a" required></select></label>
+              <label>Player B <select id="match-player-b" required></select></label>
+              <label>Best Of
+                <select id="best-of" required>
+                  <option value="3">3 games</option>
+                  <option value="5">5 games</option>
+                </select>
+              </label>
+
+              <p class="tiny">Before start: both players enter birthday year last 2 digits.</p>
+              <label>Player A YY <input id="start-yy-a" pattern="[0-9]{2}" maxlength="2" required /></label>
+              <label>Player B YY <input id="start-yy-b" pattern="[0-9]{2}" maxlength="2" required /></label>
+              <button class="btn" id="match-next-btn" type="button">Next</button>
+              <p id="match-setup-msg" class="tiny"></p>
+
+              <div id="match-progress" class="hidden">
+                <h4>Game In Progress</h4>
+                <div id="games-wrap"></div>
+
+                <p class="tiny">After finish: both players enter birthday year last 2 digits again.</p>
+                <label>Player A YY Confirm <input id="end-yy-a" pattern="[0-9]{2}" maxlength="2" /></label>
+                <label>Player B YY Confirm <input id="end-yy-b" pattern="[0-9]{2}" maxlength="2" /></label>
+
+                <button class="btn" id="submit-match-btn" type="submit">Submit Match</button>
+                <p id="match-msg" class="tiny"></p>
+              </div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title reveal">What Players Say</h2>
+        <div class="quotes">
+          <blockquote class="reveal">"Best coaching vibe I’ve ever had. I improved in weeks, not months."</blockquote>
+          <blockquote class="reveal">"The drills are intense, fun, and actually translate to real matches."</blockquote>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="section footer">
+      <h2 class="reveal">Ready to train?</h2>
+      <p class="reveal">Email zhangkai1997622@gmail.com or call 9144418706 to book your trial.</p>
+      <p class="tiny reveal">Kobra TT • New York, NY</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
