@@ -115,6 +115,74 @@ function kFactor(rating) {
   return 16;
 }
 
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function formatMatchDate(value) {
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return "Date unavailable";
+  return parsed.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function formatRounds(rounds, aName, savedAName) {
+  if (!Array.isArray(rounds) || !rounds.length) return "No score";
+  return rounds
+    .map((round) => {
+      const aScore = Number(round.a);
+      const bScore = Number(round.b);
+      if (savedAName === aName) return `${aScore}-${bScore}`;
+      return `${bScore}-${aScore}`;
+    })
+    .join(", ");
+}
+
+function renderMatchHistory(aName, bName) {
+  const panel = document.getElementById("match-history-panel");
+  if (!panel) return;
+
+  if (!aName || !bName || aName === bName) {
+    panel.innerHTML = "";
+    return;
+  }
+
+  const headToHead = matches
+    .filter((match) => (match.a === aName && match.b === bName) || (match.a === bName && match.b === aName))
+    .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
+
+  const aWins = headToHead.filter((match) => match.winner === aName).length;
+  const bWins = headToHead.filter((match) => match.winner === bName).length;
+  const recent = headToHead.slice(0, 3);
+
+  if (!headToHead.length) {
+    panel.innerHTML = `<div class="history-empty"><strong>历史战绩</strong><span>No previous head-to-head matches for ${escapeHTML(aName)} vs ${escapeHTML(bName)}.</span></div>`;
+    return;
+  }
+
+  panel.innerHTML = `
+    <div class="history-summary">
+      <strong>历史战绩</strong>
+      <span>${escapeHTML(aName)} ${aWins} - ${bWins} ${escapeHTML(bName)}</span>
+    </div>
+    <div class="history-list">
+      ${recent
+        .map(
+          (match) => `<div class="history-item">
+            <span>${formatMatchDate(match.at)}</span>
+            <strong>${escapeHTML(match.winner)} won</strong>
+            <span>${formatRounds(match.rounds, aName, match.a)}</span>
+          </div>`
+        )
+        .join("")}
+    </div>
+  `;
+}
+
 function renderLeaderboard() {
   const ranked = [...users]
     .map((u) => {
@@ -298,6 +366,7 @@ document.getElementById("match-next-btn")?.addEventListener("click", () => {
 
   if (!playerA || !playerB || playerA.name === playerB.name) {
     if (setupMsg) setupMsg.textContent = "Choose two different users.";
+    renderMatchHistory("", "");
     return;
   }
 
@@ -305,12 +374,14 @@ document.getElementById("match-next-btn")?.addEventListener("click", () => {
   const bYY = yyFromBirthday(playerB.birthday);
   if (startA !== aYY || startB !== bYY) {
     if (setupMsg) setupMsg.textContent = "Start verification failed.";
+    renderMatchHistory("", "");
     return;
   }
 
   matchUnlocked = true;
   if (setupMsg) setupMsg.textContent = "Verified. Enter scores below.";
   if (progress) progress.classList.remove("hidden");
+  renderMatchHistory(playerA.name, playerB.name);
   document.getElementById("end-yy-a")?.setAttribute("required", "required");
   document.getElementById("end-yy-b")?.setAttribute("required", "required");
   renderGameInputs();
@@ -386,6 +457,7 @@ document.getElementById("match-form")?.addEventListener("submit", (e) => {
   matchUnlocked = false;
   document.getElementById("match-progress")?.classList.add("hidden");
   document.getElementById("match-setup-msg").textContent = "";
+  renderMatchHistory("", "");
 });
 
 document.getElementById("reset-leaderboard-btn")?.addEventListener("click", () => {
@@ -399,6 +471,7 @@ document.getElementById("reset-leaderboard-btn")?.addEventListener("click", () =
   matchUnlocked = false;
   document.getElementById("match-progress")?.classList.add("hidden");
   document.getElementById("match-setup-msg").textContent = "";
+  renderMatchHistory("", "");
   refreshPlayerSelects();
   renderLeaderboard();
 });

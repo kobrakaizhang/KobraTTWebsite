@@ -82,6 +82,46 @@ body {
 .stack-form label { display: grid; gap: 0.25rem; font-size: 0.92rem; }
 .stack-form input, .stack-form select { background: rgba(3, 17, 40, 0.8); color: #e8f8ff; border: 1px solid rgba(17, 212, 255, 0.3); border-radius: 8px; padding: 0.55rem 0.65rem; }
 .game-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+.match-history-panel {
+  display: grid;
+  gap: 0.55rem;
+  border: 1px solid rgba(25, 255, 155, 0.28);
+  border-radius: 10px;
+  background: rgba(3, 17, 40, 0.45);
+  padding: 0.75rem;
+}
+.match-history-panel:empty { display: none; }
+.history-summary,
+.history-empty {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: center;
+  color: #c6f8ff;
+}
+.history-summary strong,
+.history-empty strong {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.history-list {
+  display: grid;
+  gap: 0.4rem;
+}
+.history-item {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.85fr) minmax(110px, 1fr) minmax(96px, 1fr);
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid rgba(17, 212, 255, 0.16);
+  font-size: 0.9rem;
+}
+.history-item span {
+  color: #b7f1ff;
+}
+.history-item strong {
+  color: #ffffff;
+}
 .hidden { display: none; }
 .invalid-score {
   border-color: #ff5b7a !important;
@@ -99,6 +139,13 @@ body {
   .topbar nav { order: 3; width: 100%; justify-content: space-between; }
   .leaderboard-table { min-width: 620px; }
   .events-scroll { grid-auto-columns: minmax(200px, 86vw); }
+  .history-summary,
+  .history-empty,
+  .history-item {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .forms-grid {
